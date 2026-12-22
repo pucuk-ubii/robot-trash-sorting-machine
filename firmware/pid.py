@@ -8,6 +8,8 @@ class PIDController:
         self.previous_error = 0.0
 
     def compute(self, setpoint, measured_value, dt):
+	if dt <= 0:
+		raise ValueError("dt harus lebih dari 0")
         error = setpoint - measured_value
 
         self.integral += error * dt
